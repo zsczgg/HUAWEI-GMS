@@ -12,6 +12,7 @@ backups/
 logs/
 *.log
 *.png
+!docs/screenshots/*.png
 *.apk
 *.apkm
 *.zip

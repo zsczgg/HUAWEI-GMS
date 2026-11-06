@@ -57,7 +57,77 @@ Agent 必须先只读检查，再解释方案；卸载组件、激活设备管�
 |---|---|---|---|
 | HUAWEI Pura 70 | ADY-AL10 | HarmonyOS 4.2.0.245 | 2026-11-06 人工部署成功；Play 商店真实下载、Play 服务更新、FCM 5228 已验证 |
 
-**注意：**人工成功案例不代表本仓库的自动下载器和全部自动化流程已在所有环境实测。其他机型会明确标记“未实测”，不会伪装成已支持。HarmonyOS NEXT 不属于 Android APK 部署目标。
+对应截图见 [真机实测截图](#真机实测截图)。**注意：**人工成功案例不代表本仓库的自动下载器和全部自动化流程已在所有环境实测。其他机型会明确标记“未实测”，不会伪装成已支持。HarmonyOS NEXT 不属于 Android APK 部署目标。
+
+### 真机实测截图
+
+截图按“系统入口 → 账号服务 → 组件与应用 → 真实运行”排列，均来自上表的同一台 Pura 70。序列号、IMEI 与账号邮箱已在图上手写遮盖；这些字段本来也不参与本工具的任何检查项。
+
+**① 系统入口：Google 与 HMS Core 并存**
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/01-device-about.jpg" width="250" alt="关于手机页面"><br>
+      <sub><b>关于手机</b><br>型号代码 ADY-AL10，HarmonyOS 版本 4.2.0<br>12 GB 内存 / 512 GB 存储</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/02-settings-google-entry.jpg" width="250" alt="设置页面出现独立的 Google 入口"><br>
+      <sub><b>设置主页</b><br>原生 <b>Google</b> 条目与 HMS Core 并列出现<br>不是网页快捷方式，而是系统级入口</sub>
+    </td>
+  </tr>
+</table>
+
+**② 账号服务已就绪，且未使用“出境易”**
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/03-google-services.jpg" width="250" alt="Google 服务面板，账号已登录"><br>
+      <sub><b>Google 服务</b><br>账号登录成功，推荐服务可逐项启用：<br>自动填充、查找中心、快速分享、家人群组、<br>跨设备服务、Google Play 验证</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/07-search-chujingyi-empty.jpg" width="250" alt="应用管理搜索出境易没有匹配结果"><br>
+      <sub><b>应用管理 · 搜索“出境易”</b><br>没有匹配的结果：本机为原生 GMS 路径，<br>未安装华为出海方案作为替代</sub>
+    </td>
+  </tr>
+</table>
+
+**③ 已安装的组件与应用**
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/04-apps-play.jpg" width="230" alt="应用管理搜索 play 的结果"><br>
+      <sub><b>搜索“play”</b><br>Google Play 商店 172 MB<br>Google Play 服务 181 MB<br><i>DiPlay 为用户原有应用，与本项目无关</i></sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/05-apps-gmail.jpg" width="230" alt="应用管理搜索 gm 的结果"><br>
+      <sub><b>搜索“gm”</b><br>Gmail 200 MB<br>由 Play 商店安装</sub>
+    </td>
+    <td align="center" width="33%">
+      <img src="docs/screenshots/06-apps-chatgpt.jpg" width="230" alt="应用管理搜索 chat 的结果"><br>
+      <sub><b>搜索“chat”</b><br>ChatGPT 136 MB<br>用于验证第三方应用可正常获取</sub>
+    </td>
+  </tr>
+</table>
+
+**④ 真实运行**
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/08-play-store-window.jpg" width="250" alt="Play 商店在多任务窗口中正常加载"><br>
+      <sub><b>Play 商店</b><br>首页、分类标签、推荐内容与账号状态均正常加载<br>可进入应用详情页触发真实下载</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/09-chatgpt-window.jpg" width="250" alt="ChatGPT 在多任务窗口中运行"><br>
+      <sub><b>ChatGPT</b><br>从 Play 商店安装后可正常启动<br>图中正在检查云端连接</sub>
+    </td>
+  </tr>
+</table>
+
+> 截图只能证明该机型该版本的人工结果，不构成对 Play Integrity、Google Pay、Android Auto 或银行类应用可用性的承诺，详见[重要边界](#重要边界)。
 
 ## 重要边界
 

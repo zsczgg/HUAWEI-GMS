@@ -70,3 +70,5 @@ python scripts/hgms.py verify
 - Play 服务与商店后台运行和电池白名单按需配置。
 
 测试应用应卸载。最终报告仍需列出 Google Pay、Android Auto、银行应用和 Play Integrity 的限制。
+
+上述检查项在 ADY-AL10 上的人工结果见 [README 真机实测截图](../README.md#真机实测截图)。
