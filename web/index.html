@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>HUAWEI GMS · 本地部署控制台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<svg class="svg-defs" aria-hidden="true"><defs>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 8 9 5 9-5M3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-3Z"/><path d="M12 8v5M12 16h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H4V4ZM20 4h-4a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h4V4Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 11.9-2"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3V6Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4c.1-1-.4-2-1-2.5 3 0 6-1.5 6-6a4.7 4.7 0 0 0-1.3-3.5A4.4 4.4 0 0 0 18.6 2S17.4 1.6 15 3.7a12 12 0 0 0-6 0C6.6 1.6 5.4 2 5.4 2a4.4 4.4 0 0 0-.1 4A4.7 4.7 0 0 0 4 9.5c0 4.5 3 6 6 6-.5.4-.9 1-1 1.7V22"/><path d="M9 18c-3 .9-3-1.5-4-2"/></symbol>
+</defs></svg>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="HUAWEI GMS 首页"><span class="brand-mark">H</span><span><strong>HUAWEI GMS</strong><small>本地部署控制台</small></span></a>
+    <nav class="nav" aria-label="主导航">
+      <button class="nav-item active" data-view="overview"><svg><use href="#i-grid"/></svg>总览</button>
+      <button class="nav-item" data-view="device"><svg><use href="#i-phone"/></svg>设备检查</button>
+      <button class="nav-item" data-view="resources"><svg><use href="#i-box"/></svg>组件资源</button>
+      <button class="nav-item" data-view="verify"><svg><use href="#i-check"/></svg>部署验证</button>
+      <button class="nav-item" data-view="safety"><svg><use href="#i-shield"/></svg>备份与安全</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="local-badge"><span class="pulse"></span><div><strong>仅在本机运行</strong><small>127.0.0.1 · 无云端数据</small></div></div>
+      <a class="repo-link" href="https://github.com/zsczgg/HUAWEI-GMS" target="_blank" rel="noreferrer"><svg><use href="#i-github"/></svg>GitHub 仓库<svg class="arrow"><use href="#i-arrow"/></svg></a>
+      <span class="version">版本 0.1.0 · 社区非官方工具</span>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><p class="eyebrow" id="eyebrow">工作区 / 总览</p><h1 id="page-title">部署控制台</h1></div><div class="top-actions"><span class="device-chip" id="device-chip"><span class="dot neutral"></span>尚未检查设备</span><button class="button secondary compact" data-action="doctor"><svg><use href="#i-refresh"/></svg>重新检查</button></div></header>
+    <div id="alert" class="alert hidden" role="status"></div>
+
+    <section class="view active" id="view-overview">
+      <div class="hero-panel"><div><span class="section-tag">HARMONYOS 4.x · GMS</span><h2>让部署过程清晰可见</h2><p>检查、下载、备份、验证集中在一处。Google 组件独立获取并校验签名，关键操作始终由你确认。</p><div class="hero-actions"><button class="button primary" data-action="doctor"><svg><use href="#i-play"/></svg>开始设备检查</button><button class="button ghost" data-view-target="resources">查看组件来源<svg><use href="#i-arrow"/></svg></button></div></div><div class="hero-status"><div class="status-ring"><svg><use href="#i-shield"/></svg></div><strong>默认只读</strong><span>不会自动修改手机</span></div></div>
+      <div class="metric-grid">
+        <article class="metric"><span class="metric-icon blue"><svg><use href="#i-phone"/></svg></span><div><small>实测设备</small><strong>HUAWEI Pura 70</strong><span>ADY-AL10</span></div></article>
+        <article class="metric"><span class="metric-icon green"><svg><use href="#i-check"/></svg></span><div><small>实测系统</small><strong>HarmonyOS 4.2</strong><span>4.2.0.245</span></div></article>
+        <article class="metric"><span class="metric-icon violet"><svg><use href="#i-box"/></svg></span><div><small>核心组件</small><strong>4 个独立包</strong><span>SHA-256 + Google 签名</span></div></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel"><div class="panel-head"><div><h3>部署工作流</h3><p>每一步都有明确的输入与结果</p></div><span class="badge">安全流程</span></div><ol class="workflow"><li class="done"><span>01</span><div><strong>检查环境</strong><small>ADB、机型、系统版本与现有组件</small></div></li><li><span>02</span><div><strong>获取并校验组件</strong><small>独立来源下载，不采用原帖 GMSAPKS</small></div></li><li><span>03</span><div><strong>备份与 Agent 引导部署</strong><small>人工处理账号登录及高敏权限</small></div></li><li><span>04</span><div><strong>验证运行状态</strong><small>组件版本、GSF 状态与 FCM 连接</small></div></li></ol></article>
+        <article class="panel reference-panel"><div class="panel-head"><div><h3>项目说明</h3><p>非官方、可审计的辅助工具</p></div><svg class="head-icon"><use href="#i-book"/></svg></div><p>本项目不包含 Google APK 或第三方恢复备份。原帖仅作为方法参考，资源版权及风险边界请在使用前阅读。</p><a href="https://www.toalan.com/archives/184/" target="_blank" rel="noreferrer" class="text-link">查看原始教程<svg><use href="#i-arrow"/></svg></a><div class="notice"><strong>能力边界</strong><span>不 Root、不解锁、不刷写系统分区；Google Pay 与严格 Play Integrity 校验不作可用承诺。</span></div></article>
+      </div>
+    </section>
+
+    <section class="view" id="view-device">
+      <div class="section-intro"><div><h2>设备检查</h2><p>只读获取型号、系统与组件状态，不读取账号、IMEI 或序列号。</p></div><button class="button primary" data-action="doctor"><svg><use href="#i-play"/></svg>运行检查</button></div>
+      <div class="empty-state" id="device-empty"><svg><use href="#i-phone"/></svg><h3>等待连接设备</h3><p>请连接手机、开启 USB 调试并在手机上允许此电脑。</p></div>
+      <div id="device-result" class="hidden"></div>
+    </section>
+
+    <section class="view" id="view-resources">
+      <div class="section-intro"><div><h2>组件资源</h2><p>从独立镜像获取 Google 原始包；遇到反爬验证时转为手动导入。</p></div><div class="button-group"><button class="button secondary" data-action="resources">刷新清单</button><button class="button primary" data-action="fetch"><svg><use href="#i-download"/></svg>下载并校验</button></div></div>
+      <div class="info-banner"><svg><use href="#i-shield"/></svg><div><strong>安全校验不可跳过</strong><span>需要本机 apksigner 与 aapt。也可将文件放入 <code>resources/incoming</code> 后离线校验。</span></div><button class="button secondary compact" data-action="fetch-offline">离线校验</button></div>
+      <div id="resources-result"><div class="empty-state"><svg><use href="#i-box"/></svg><h3>尚未读取组件清单</h3><p>点击“刷新清单”查看四个组件的固定版本与来源。</p></div></div>
+    </section>
+
+    <section class="view" id="view-verify">
+      <div class="section-intro"><div><h2>部署验证</h2><p>核对组件、GSF disabled-user、Play 商店和 FCM 5228 连接。</p></div><button class="button primary" data-action="verify"><svg><use href="#i-check"/></svg>开始验证</button></div>
+      <div id="verify-result"><div class="empty-state"><svg><use href="#i-check"/></svg><h3>验证结果将在这里显示</h3><p>Play 服务或商店自动更新到更高版本不会被误判为失败。</p></div></div>
+    </section>
+
+    <section class="view" id="view-safety">
+      <div class="section-intro"><div><h2>备份与安全</h2><p>备份不会卸载应用；实际恢复必须选择清单并再次确认。</p></div></div>
+      <div class="content-grid"><article class="panel action-panel"><span class="metric-icon blue"><svg><use href="#i-folder"/></svg></span><h3>备份当前组件</h3><p>拉取相关 APK 并生成带 SHA-256 的 manifest，不包含账号数据。</p><button class="button primary" id="backup-open">创建备份</button></article><article class="panel action-panel"><span class="metric-icon amber"><svg><use href="#i-refresh"/></svg></span><h3>从备份恢复</h3><p>默认只生成恢复计划。只有输入确认文字后才会执行安装。</p><button class="button danger-ghost" id="rollback-open">恢复助手</button></article></div>
+      <article class="panel safety-list"><div class="panel-head"><div><h3>使用前必须了解</h3><p>第三方权限与兼容性边界</p></div></div><ul><li>“谷歌服务助手恢复资源”不是 Google 官方组件，必须单独导入并明确授权。</li><li>设备管理器权限可能允许清除数据或修改锁屏密码，不应静默激活。</li><li>不删除原有 <code>Huawei/Backup</code>，不读取或保存 Google 密码。</li><li>目前仅将 ADY-AL10 / HarmonyOS 4.2.0.245 标为人工实测。</li></ul></article>
+    </section>
+  </main>
+</div>
+<div class="busy hidden" id="busy"><div class="spinner"></div><strong id="busy-text">正在执行…</strong><span>请不要断开 USB 连接</span></div>
+<dialog id="input-dialog"><form method="dialog" id="input-form"><div class="dialog-head"><h3 id="dialog-title"></h3><button value="cancel" class="icon-button" aria-label="关闭">×</button></div><p id="dialog-description"></p><label id="dialog-label"></label><input id="dialog-input" autocomplete="off" required><label id="confirm-wrap" class="hidden">输入“确认恢复”以继续</label><input id="confirm-input" class="hidden" autocomplete="off"><div class="dialog-actions"><button value="cancel" class="button secondary">取消</button><button value="default" id="dialog-submit" class="button primary"></button></div></form></dialog>
+<script src="/app.js"></script>
+</body></html>

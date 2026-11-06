@@ -1,0 +1,10 @@
+[project]
+name = "huawei-gms"
+version = "0.1.0"
+description = "HarmonyOS 4.x GMS 本地安全辅助核心与 CLI"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.hgms]
+entry = "scripts/hgms.py"
+third_party_dependencies = []

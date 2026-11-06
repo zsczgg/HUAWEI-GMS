@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "source": "APKMirror",
+  "google_signing_cert_sha256": [
+    "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
+    "7ce83c1b71f3d572fed04c8d40c5cb10ff75e6d87d9df6fbd53f0468c2905053"
+  ],
+  "packages": [
+    {
+      "package": "com.google.android.gsf.login",
+      "display_name": "Google 账户管理程序",
+      "version_name": "7.1.2",
+      "version_code": null,
+      "variant": "universal",
+      "min_api": 23,
+      "format": "apk",
+      "release_url": "https://www.apkmirror.com/apk/google-inc/google-account-manager/google-account-manager-7-1-2-release/",
+      "variant_url": "https://www.apkmirror.com/apk/google-inc/google-account-manager/google-account-manager-7-1-2-release/google-account-manager-7-1-2-android-apk-download/",
+      "filename_hints": ["google-account-manager", "gsf.login", "account-manager"]
+    },
+    {
+      "package": "com.google.android.gsf",
+      "display_name": "Google 服务框架",
+      "version_name": "12-7567768",
+      "version_code": "31",
+      "variant": "API31",
+      "min_api": 31,
+      "format": "apk",
+      "release_url": "https://www.apkmirror.com/apk/google-inc/google-services-framework/google-services-framework-12-7567768-release/",
+      "variant_url": "https://www.apkmirror.com/apk/google-inc/google-services-framework/google-services-framework-12-7567768-release/google-services-framework-12-7567768-2-android-apk-download/",
+      "filename_hints": ["google-services-framework", "android.gsf"]
+    },
+    {
+      "package": "com.google.android.gms",
+      "display_name": "Google Play 服务",
+      "version_name": "23.36.14 (100400-567131450)",
+      "version_code": "233614028",
+      "variant": "100400-567131450",
+      "min_api": 28,
+      "format": "apkm",
+      "release_url": "https://www.apkmirror.com/apk/google-inc/google-play-services/google-play-services-23-36-14-release/",
+      "variant_url": "https://www.apkmirror.com/apk/google-inc/google-play-services/google-play-services-23-36-14-release/google-play-services-23-36-14-100400-567131450-android-apk-download/",
+      "filename_hints": ["google-play-services", "android.gms"]
+    },
+    {
+      "package": "com.android.vending",
+      "display_name": "Google Play 商店",
+      "version_name": "50.4.17-31 [0] [PR] 877544065",
+      "version_code": "85041730",
+      "variant": "31-universal",
+      "min_api": 31,
+      "format": "apk",
+      "release_url": "https://www.apkmirror.com/apk/google-inc/google-play-store/google-play-store-50-4-17-release/",
+      "variant_url": "https://www.apkmirror.com/apk/google-inc/google-play-store/google-play-store-50-4-17-release/google-play-store-50-4-17-31-android-apk-download/",
+      "filename_hints": ["google-play-store", "android.vending"]
+    }
+  ]
+}
