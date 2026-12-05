@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-用户已选择“本地 Web 控制台”：Python 标准库后端 + 静态 HTML/CSS/JavaScript 前端；无需 Node.js。CLI、Web 控制台和 WorkBuddy Agent Skill 共用同一套 Python 核心。
+本地 Web 控制台采用 Python 标准库后端与静态 HTML/CSS/JavaScript 前端，无需 Node.js。CLI、Web 控制台和 WorkBuddy Agent Skill 共用同一套 Python 核心。
 
 ## Users
 
@@ -16,7 +16,7 @@ web
 
 ## Product Purpose
 
-把人工执行且容易遗漏的 ADB 检查、资源下载与校验、备份、安装编排、状态验证和回退整理成可复用工具。成功意味着用户能看清每一步状态和风险，在保留人工登录与关键确认的前提下完成部署，并可验证 Play 商店与 FCM 状态。
+提供可复用的 ADB 检查、资源下载与校验、备份、安装规划、状态验证和回退工具。部署过程保留人工登录与关键操作确认，并提供 Play 商店与 FCM 状态的验证依据。
 
 ## Positioning
 
@@ -35,10 +35,12 @@ web
 - HarmonyOS NEXT 不属于 Android APK 部署目标。
 - 初期实测范围仅为 HUAWEI Pura 70，型号 ADY-AL10，HarmonyOS 4.2.0.245。
 - Google Pay、Android Auto、严格 Play Integrity 校验等能力不作可用性承诺。
+- Play 商店的设备未认证提示可忽略，不作为单独判定部署失败的依据；登录与下载功能须实际验证。
+- 部分依赖 Google Play 服务定位接口的应用可能无法定位。已记录 `미니창고` 的用户反馈，具体定位接口及故障原因尚未确认。
 
 ## Brand Commitments
 
-项目名为 HUAWEI-GMS，GitHub 地址为 https://github.com/zsczgg/HUAWEI-GMS 。界面与文档使用简体中文，原帖地址为 https://www.toalan.com/archives/184/ 。用户明确要求界面美观。
+项目名为 HUAWEI-GMS，GitHub 地址为 https://github.com/zsczgg/HUAWEI-GMS 。界面与文档采用简体中文及正式书面表达。方法参考地址为 https://www.toalan.com/archives/184/ 。
 
 ## Evidence on Hand
 

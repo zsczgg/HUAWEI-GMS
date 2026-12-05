@@ -108,6 +108,22 @@ python scripts/hgms.py fetch --offline
 
 安装失败时保留错误输出，回退步骤见 [安全与回退](docs/safety.md)。保留原有 `Huawei/Backup`，勿通过清空数据解决安装冲突。Google Pay、Android Auto、部分银行应用和严格 Play Integrity 校验可能不可用。
 
+### 已知问题
+
+#### Play 商店提示设备未认证
+
+Play 商店显示“设备未认证”或“设备未通过 Play Protect 认证”时，可忽略该提示，继续使用及验证商店功能。本项目不以消除此提示作为部署完成条件，也不因该提示单独要求重新安装组件、清空数据或修改 GSF 状态。
+
+若同时出现无法登录、无法下载等实际故障，应分别记录并排查。设备认证状态与应用兼容性仍存在限制；Google 官方说明指出，未认证设备上的部分应用和功能可能无法正常工作，详见 [Play Protect 认证说明](https://support.google.com/googleplay/answer/7165974?hl=zh-Hans)。
+
+#### 部分应用无法定位
+
+部分依赖 Google Play 服务定位接口的应用可能无法正常获取位置。Google 的 [Fused Location Provider（融合定位服务）](https://developers.google.com/location-context/fused-location-provider) 属于 Google Play 服务中的定位 API；安装 GMS、商店可用或 FCM 已连接，均不能证明该定位接口在当前设备上可用。
+
+已记录的用户反馈：`미니창고` 使用过程中无法定位。该应用实际调用的定位接口及故障原因尚未确认，不能直接归因于 Fused Location Provider，也不能据此认定设备 GPS 硬件异常。
+
+排查时应记录应用版本、设备型号、系统版本、定位权限、系统定位开关、网络状态及错误提示，并分别验证系统定位与应用内定位。应用提供地址搜索或手动选择位置时，可作为临时替代方式。无论商店验证结果如何，应用定位功能均应单独记录为正常、异常或未验证。
+
 ---
 
 <a id="agent-guide"></a>
@@ -156,6 +172,8 @@ python scripts/hgms.py fetch --offline
 - 验证读取 `data.components`、`data.gsf`、`data.play_store_present` 和 `data.fcm_5228`。组件状态 `updated` 需记录实际版本，不能仅因版本变化判失败。
 - `play_store_present=true` 只代表安装；FCM 5228 已连接不代表所有应用推送都可用。登录、首页加载、真实下载需另记人工证据。
 - 只有用户同意后才做真实下载测试，完成后卸载本次临时测试应用，保留用户原有应用。检查系统自动时间，按需配置后台与电池白名单。
+- Play 商店的设备未认证提示可忽略，记录认证状态即可，不单独判定部署失败，也不以消除提示为由执行重装、清空数据或修改 GSF。登录、下载等实际故障须另行排查。
+- Google 定位接口的兼容性须单独验证。`미니창고` 已有无法定位的用户反馈，具体接口与原因未确认；不得将该反馈表述为已确认的 Google API 故障或 GPS 硬件故障。
 
 ### 回退分支
 
@@ -195,10 +213,12 @@ checks:
   fcm_5228: connected / disconnected / unknown / 未执行
   store_home: 人工确认结果与依据，或未验证
   real_download: 测试应用与结果，或未执行
+  certification: 实际认证状态，或未检查；未认证提示不单独判定部署失败
+  app_location: 应用名称、版本、定位结果与依据，或未验证
 cleanup: 临时测试应用、自动时间与后台配置的处理结果
 blocker: 错误码和原因，或无
 next_action: 一个明确的下一步，或无
-limitations: Google Pay、Android Auto、银行应用及 Play Integrity 未承诺可用
+limitations: Google Pay、Android Auto、银行应用、Play Integrity 及 Google 定位接口未承诺可用
 ```
 
 ---

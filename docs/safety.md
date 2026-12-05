@@ -20,6 +20,8 @@ MD5/SHA-256 只能证明文件与某个发布版本一致，不能独立证明�
 
 ## 恢复
 
+Play 商店的设备未认证提示本身不构成恢复依据。若仅显示该提示，可忽略并继续验证功能。部分应用的 Google 定位接口可能存在兼容性问题，应单独排查，不能直接认定为部署失败或设备 GPS 硬件故障。
+
 ```bash
 python scripts/hgms.py rollback --manifest "/path/to/manifest.json"
 ```
