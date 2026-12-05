@@ -228,6 +228,11 @@ limitations: Google Pay、Android Auto、银行应用、Play Integrity 及 Googl
 
 ---
 
+### 作者信息
+
+- 小红书：媛媛和小肥朱
+- 小红书 ID：`zsczgg`
+
 ### 项目资料与开发
 
 - 方法参考：[2026 华为鸿蒙安装谷歌原生框架](https://www.toalan.com/archives/184/)
