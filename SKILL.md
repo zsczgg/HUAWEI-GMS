@@ -26,7 +26,7 @@ description: 检查华为 HarmonyOS 4.x 手机并通过 ADB 引导非官方原�
 
 ## 标准流程
 
-执行前阅读 [README 下半部分：Agent 执行规范](README.md#agent-guide)，按其中的状态表、JSON 判读规则和交付模板推进。`fetch` 仅生成安装规划，本仓库没有 `install` 或 `deploy` 子命令；不要把资源校验完成报告为部署完成。
+执行步骤、返回值判定与交付格式见 [Agent 执行规范](README.md#agent-guide)。`fetch` 仅生成安装规划，本仓库没有 `install` 或 `deploy` 子命令。
 
 ### 1. 环境与设备检查
 
