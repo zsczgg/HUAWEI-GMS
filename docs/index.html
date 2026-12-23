@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="HUAWEI-GMS 真机展示：HUAWEI Pura 70（ADY-AL10 / HarmonyOS 4.2.0.245）原生 GMS 部署实测截图。">
+<title>真机展示 · HUAWEI-GMS</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --text:#1b2430;
+    --muted:#6b7684;
+    --faint:#98a2ae;
+    --line:#e4e8ed;
+    --line-strong:#cfd6de;
+    --soft:#f4f6f8;
+    --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    font-size:15px;
+    line-height:1.6;
+  }
+  a{color:inherit}
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 clamp(16px,4vw,32px) 48px;
+  }
+  /* 顶栏 */
+  .top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+    font-size:13px;
+  }
+  .brand{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.2px}
+  .brand-mark{
+    width:22px;height:22px;border-radius:6px;
+    background:var(--text);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:12px;font-weight:700;
+  }
+  .top a.repo{
+    color:var(--muted);text-decoration:none;
+    border:1px solid var(--line);border-radius:8px;
+    padding:5px 10px;white-space:nowrap;
+    transition:border-color .15s,color .15s;
+  }
+  .top a.repo:hover{border-color:var(--line-strong);color:var(--text)}
+  /* 头部信息 */
+  header.hero{padding:36px 0 8px}
+  .eyebrow{
+    display:inline-block;font-size:12px;letter-spacing:1.5px;
+    color:var(--faint);margin:0 0 10px;
+  }
+  h1{
+    margin:0 0 12px;
+    font-size:clamp(24px,4.2vw,34px);
+    line-height:1.25;
+    font-weight:700;
+    letter-spacing:.2px;
+  }
+  .lead{margin:0;color:var(--muted);max-width:640px;font-size:14.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{
+    font-size:12.5px;color:var(--muted);
+    background:var(--soft);
+    border-radius:999px;padding:4px 12px;
+    white-space:nowrap;
+  }
+  /* 分组 */
+  section.group{margin-top:36px}
+  .group-head{
+    display:flex;align-items:baseline;gap:10px;
+    margin:0 0 14px;
+  }
+  .group-head h2{
+    margin:0;font-size:15px;font-weight:600;
+  }
+  .group-head span{font-size:12.5px;color:var(--faint)}
+  /* 卡片网格 */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px;
+  }
+  @media (max-width:860px){
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  }
+  @media (max-width:360px){
+    .grid{grid-template-columns:1fr}
+  }
+  .card{
+    display:flex;flex-direction:column;
+    padding:0;margin:0;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    background:var(--bg);
+    text-align:left;
+    font:inherit;color:inherit;
+    cursor:zoom-in;
+    overflow:hidden;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .card:hover{border-color:var(--line-strong);box-shadow:0 2px 10px rgba(27,36,48,.06)}
+  .card:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+  .thumb{
+    aspect-ratio:3/4;
+    background:var(--soft);
+    overflow:hidden;
+  }
+  .thumb img{
+    display:block;width:100%;height:100%;
+    object-fit:cover;object-position:top center;
+    transition:transform .3s ease;
+  }
+  .card:hover .thumb img{transform:scale(1.02)}
+  .meta{padding:10px 12px 12px}
+  .meta .num{
+    font-size:11.5px;color:var(--faint);
+    letter-spacing:.5px;
+  }
+  .meta strong{
+    display:block;font-size:13.5px;font-weight:600;
+    line-height:1.4;margin:2px 0 3px;
+  }
+  .meta p{
+    margin:0;font-size:12px;color:var(--muted);line-height:1.5;
+  }
+  /* 页脚 */
+  footer{
+    margin-top:48px;padding-top:18px;
+    border-top:1px solid var(--line);
+    color:var(--faint);font-size:12.5px;
+    display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;
+  }
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--text);text-decoration:underline}
+  /* 灯箱 */
+  .lightbox{
+    position:fixed;inset:0;z-index:50;
+    display:none;
+    background:rgba(15,20,26,.92);
+    padding:20px;
+  }
+  .lightbox.open{display:flex;align-items:center;justify-content:center}
+  .lb-inner{
+    display:flex;flex-direction:column;align-items:center;
+    gap:12px;max-width:100%;max-height:100%;
+  }
+  .lb-img{
+    display:block;
+    max-height:calc(100vh - 130px);
+    max-width:min(92vw,520px);
+    width:auto;height:auto;
+    border-radius:8px;
+    background:#fff;
+  }
+  .lb-cap{
+    color:#e6eaee;font-size:13px;text-align:center;
+    max-width:520px;padding:0 8px;
+  }
+  .lb-btn{
+    position:fixed;top:50%;transform:translateY(-50%);
+    width:40px;height:40px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.28);
+    background:rgba(255,255,255,.08);
+    color:#fff;font-size:18px;line-height:1;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s;
+  }
+  .lb-btn:hover{background:rgba(255,255,255,.2)}
+  .lb-prev{left:12px}
+  .lb-next{right:12px}
+  .lb-close{
+    position:fixed;top:14px;right:14px;
+    width:38px;height:38px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.28);
+    background:rgba(255,255,255,.08);
+    color:#fff;font-size:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .lb-close:hover{background:rgba(255,255,255,.2)}
+  @media (max-width:560px){
+    .lb-btn{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand"><span class="brand-mark">H</span><span>HUAWEI-GMS</span></div>
+    <a class="repo" href="https://github.com/zsczgg/HUAWEI-GMS" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">真机展示</p>
+    <h1>华为 Pura 70 原生 GMS 部署实测</h1>
+    <p class="lead">以下截图来自一次完整人工部署：安装 Google 官方签名的四个原生组件（账户管理、服务框架、Play 服务、Play 商店），未使用 microG 等兼容层，也未借助出境易等虚拟容器。敏感字段已遮盖。</p>
+    <div class="chips">
+      <span class="chip">HUAWEI Pura 70</span>
+      <span class="chip">ADY-AL10</span>
+      <span class="chip">HarmonyOS 4.2.0.245</span>
+      <span class="chip">2026-11-06 实测</span>
+      <span class="chip">9 张截图</span>
+    </div>
+  </header>
+
+  <section class="group">
+    <div class="group-head"><h2>设备与系统入口</h2><span>2 张</span></div>
+    <div class="grid">
+      <button class="card" type="button"
+        data-src="screenshots/01-device-about.jpg"
+        data-title="关于手机"
+        data-desc="型号 ADY-AL10，HarmonyOS 4.2.0。完整补丁版本见检查报告。">
+        <div class="thumb"><img loading="lazy" src="screenshots/01-device-about.jpg" alt="Pura 70 关于手机：型号 ADY-AL10，HarmonyOS 4.2.0"></div>
+        <div class="meta"><span class="num">01</span><strong>关于手机</strong><p>ADY-AL10 / HarmonyOS 4.2.0，完整补丁版本见检查报告。</p></div>
+      </button>
+      <button class="card" type="button"
+        data-src="screenshots/02-settings-google-entry.jpg"
+        data-title="部署后的设置页面"
+        data-desc="设置中出现 Google 入口，与 HMS Core 并列。">
+        <div class="thumb"><img loading="lazy" src="screenshots/02-settings-google-entry.jpg" alt="实测完成后，设置中出现 Google 入口，与 HMS Core 并列"></div>
+        <div class="meta"><span class="num">02</span><strong>部署后的设置页面</strong><p>Google 与 HMS Core 入口并列。</p></div>
+      </button>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><h2>Google 服务与 Play 商店</h2><span>3 张</span></div>
+    <div class="grid">
+      <button class="card" type="button"
+        data-src="screenshots/03-google-services.jpg"
+        data-title="Google 服务"
+        data-desc="账号已显示，服务选项可见。">
+        <div class="thumb"><img loading="lazy" src="screenshots/03-google-services.jpg" alt="实测设备的 Google 服务页面，显示账号与服务选项"></div>
+        <div class="meta"><span class="num">03</span><strong>Google 服务</strong><p>账号已显示，服务选项可见。</p></div>
+      </button>
+      <button class="card" type="button"
+        data-src="screenshots/04-apps-play.jpg"
+        data-title="Play 商店与 Play 服务"
+        data-desc="应用管理搜索 play 的结果。DiPlay 是用户原有应用，与本项目无关。">
+        <div class="thumb"><img loading="lazy" src="screenshots/04-apps-play.jpg" alt="应用管理搜索 play，显示 Play 商店与 Play 服务"></div>
+        <div class="meta"><span class="num">04</span><strong>Play 商店与 Play 服务</strong><p>DiPlay 是用户原有应用，与本项目无关。</p></div>
+      </button>
+      <button class="card" type="button"
+        data-src="screenshots/08-play-store-window.jpg"
+        data-title="Play 商店"
+        data-desc="多任务视图中的 Play 商店，首页推荐内容已加载。">
+        <div class="thumb"><img loading="lazy" src="screenshots/08-play-store-window.jpg" alt="多任务视图中的 Play 商店，首页推荐内容已加载"></div>
+        <div class="meta"><span class="num">08</span><strong>Play 商店</strong><p>首页推荐内容已加载。</p></div>
+      </button>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><h2>应用安装与启动验证</h2><span>4 张</span></div>
+    <div class="grid">
+      <button class="card" type="button"
+        data-src="screenshots/05-apps-gmail.jpg"
+        data-title="Gmail 安装记录"
+        data-desc="应用管理搜索 gm，显示 Gmail。">
+        <div class="thumb"><img loading="lazy" src="screenshots/05-apps-gmail.jpg" alt="应用管理搜索 gm，显示 Gmail"></div>
+        <div class="meta"><span class="num">05</span><strong>Gmail 安装记录</strong><p>应用管理搜索 gm，显示 Gmail。</p></div>
+      </button>
+      <button class="card" type="button"
+        data-src="screenshots/06-apps-chatgpt.jpg"
+        data-title="ChatGPT 安装记录"
+        data-desc="应用管理搜索 chat，显示 ChatGPT。">
+        <div class="thumb"><img loading="lazy" src="screenshots/06-apps-chatgpt.jpg" alt="应用管理搜索 chat，显示 ChatGPT"></div>
+        <div class="meta"><span class="num">06</span><strong>ChatGPT 安装记录</strong><p>应用管理搜索 chat，显示 ChatGPT。</p></div>
+      </button>
+      <button class="card" type="button"
+        data-src="screenshots/09-chatgpt-window.jpg"
+        data-title="ChatGPT 启动画面"
+        data-desc="已启动，页面提示正在检查连接。">
+        <div class="thumb"><img loading="lazy" src="screenshots/09-chatgpt-window.jpg" alt="ChatGPT 已启动，页面提示正在检查连接"></div>
+        <div class="meta"><span class="num">09</span><strong>ChatGPT 启动画面</strong><p>状态：正在检查连接。</p></div>
+      </button>
+      <button class="card" type="button"
+        data-src="screenshots/07-search-chujingyi-empty.jpg"
+        data-title="未使用出境易等虚拟容器"
+        data-desc="应用管理搜索“出境易”无匹配结果，本方案为原生组件路线。">
+        <div class="thumb"><img loading="lazy" src="screenshots/07-search-chujingyi-empty.jpg" alt="应用管理搜索出境易，没有匹配结果"></div>
+        <div class="meta"><span class="num">07</span><strong>搜索“出境易”无匹配结果</strong><p>未使用出境易等虚拟容器。</p></div>
+      </button>
+    </div>
+  </section>
+
+  <footer>
+    <span>HUAWEI-GMS · 社区非官方工具，与华为、Google 无隶属或背书关系。</span>
+    <span><a href="https://github.com/zsczgg/HUAWEI-GMS" target="_blank" rel="noopener">项目 README</a> · <a href="https://github.com/zsczgg/HUAWEI-GMS#agent-guide" target="_blank" rel="noopener">Agent 执行规范</a></span>
+  </footer>
+
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图查看">
+  <button class="lb-close" type="button" id="lb-close" aria-label="关闭">✕</button>
+  <button class="lb-btn lb-prev" type="button" id="lb-prev" aria-label="上一张">‹</button>
+  <div class="lb-inner">
+    <img class="lb-img" id="lb-img" src="" alt="">
+    <p class="lb-cap" id="lb-cap"></p>
+  </div>
+  <button class="lb-btn lb-next" type="button" id="lb-next" aria-label="下一张">›</button>
+</div>
+
+<script>
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var box = document.getElementById('lightbox');
+  var img = document.getElementById('lb-img');
+  var cap = document.getElementById('lb-cap');
+  var idx = 0;
+
+  function show(i){
+    idx = (i + cards.length) % cards.length;
+    var c = cards[idx];
+    img.src = c.dataset.src;
+    img.alt = c.dataset.title;
+    cap.textContent = c.dataset.title + ' — ' + c.dataset.desc;
+    box.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    box.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  cards.forEach(function(c, i){
+    c.addEventListener('click', function(){ show(i); });
+  });
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function(){ show(idx - 1); });
+  document.getElementById('lb-next').addEventListener('click', function(){ show(idx + 1); });
+  box.addEventListener('click', function(e){ if(e.target === box) close(); });
+  document.addEventListener('keydown', function(e){
+    if(!box.classList.contains('open')) return;
+    if(e.key === 'Escape') close();
+    if(e.key === 'ArrowLeft') show(idx - 1);
+    if(e.key === 'ArrowRight') show(idx + 1);
+  });
+})();
+</script>
+</body>
+</html>

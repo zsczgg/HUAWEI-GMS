@@ -1,5 +1,7 @@
 # HUAWEI-GMS
 
+📷 [真机展示](https://zsczgg.github.io/HUAWEI-GMS/) · [方案对比](#方案对比) · [部署流程](#human-guide) · [Agent 执行规范](#agent-guide)
+
 面向华为 HarmonyOS 4.x 的原生 GMS 部署辅助工具（非 microG、非虚拟容器）：不 Root、不解锁 Bootloader、不刷写系统分区；提供中文本地控制台、命令行与 Agent Skill。
 
 ### 方案对比
