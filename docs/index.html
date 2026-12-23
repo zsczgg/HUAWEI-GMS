@@ -33,30 +33,6 @@
     margin:0 auto;
     padding:0 clamp(16px,4vw,32px) 48px;
   }
-  /* 顶栏 */
-  .top{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:12px;
-    padding:18px 0;
-    border-bottom:1px solid var(--line);
-    font-size:13px;
-  }
-  .brand{display:flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.2px}
-  .brand-mark{
-    width:22px;height:22px;border-radius:6px;
-    background:var(--text);color:#fff;
-    display:inline-flex;align-items:center;justify-content:center;
-    font-size:12px;font-weight:700;
-  }
-  .top a.repo{
-    color:var(--muted);text-decoration:none;
-    border:1px solid var(--line);border-radius:8px;
-    padding:5px 10px;white-space:nowrap;
-    transition:border-color .15s,color .15s;
-  }
-  .top a.repo:hover{border-color:var(--line-strong);color:var(--text)}
   /* 头部信息 */
   header.hero{padding:36px 0 8px}
   .eyebrow{
@@ -199,11 +175,6 @@
 </head>
 <body>
 <div class="wrap">
-
-  <div class="top">
-    <div class="brand"><span class="brand-mark">H</span><span>HUAWEI-GMS</span></div>
-    <a class="repo" href="https://github.com/zsczgg/HUAWEI-GMS" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-  </div>
 
   <header class="hero">
     <p class="eyebrow">真机展示</p>
