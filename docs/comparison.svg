@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 538" width="880" height="538" role="img" aria-label="方案对比：本项目原生 GMS 方案、microG 兼容层与虚拟容器（出境易 / GBox / OurPlay 等）">
+  <defs>
+    <clipPath id="rc"><rect width="880" height="538" rx="10"/></clipPath>
+    <style>
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;}
+      .label{font-size:12.5px;font-weight:600;fill:#55626f}
+      .h{font-size:13.5px;font-weight:700}
+      .hs{font-size:11.5px;font-weight:400;fill:#8d6a68}
+      .cell{font-size:12.5px;fill:#1e2936}
+    </style>
+  </defs>
+  <g clip-path="url(#rc)">
+    <rect width="880" height="538" fill="#ffffff"/>
+    <!-- 列背景：对比项 / 本项目（浅绿）/ microG（浅红）/ 虚拟容器（浅红） -->
+    <rect x="0" y="0" width="132" height="538" fill="#f8fafb"/>
+    <rect x="132" y="0" width="264" height="58" fill="#d6f0e0"/>
+    <rect x="132" y="58" width="264" height="480" fill="#f2fbf5"/>
+    <rect x="396" y="0" width="232" height="58" fill="#f8d9d9"/>
+    <rect x="396" y="58" width="232" height="480" fill="#fff5f5"/>
+    <rect x="628" y="0" width="252" height="58" fill="#fadbd4"/>
+    <rect x="628" y="58" width="252" height="480" fill="#fff6f3"/>
+    <!-- 表头分隔线 -->
+    <line x1="0" y1="58" x2="880" y2="58" stroke="#d5dde5" stroke-width="1"/>
+    <!-- 行分隔线 -->
+    <line x1="0" y1="118" x2="880" y2="118" stroke="#e4e9ee" stroke-width="1"/>
+    <line x1="0" y1="178" x2="880" y2="178" stroke="#e4e9ee" stroke-width="1"/>
+    <line x1="0" y1="238" x2="880" y2="238" stroke="#e4e9ee" stroke-width="1"/>
+    <line x1="0" y1="298" x2="880" y2="298" stroke="#e4e9ee" stroke-width="1"/>
+    <line x1="0" y1="358" x2="880" y2="358" stroke="#e4e9ee" stroke-width="1"/>
+    <line x1="0" y1="418" x2="880" y2="418" stroke="#e4e9ee" stroke-width="1"/>
+    <line x1="0" y1="478" x2="880" y2="478" stroke="#e4e9ee" stroke-width="1"/>
+
+    <!-- 表头 -->
+    <text class="label" x="14" y="34">对比项</text>
+    <text class="h" x="146" y="34" fill="#136544">本项目（原生 GMS 方案）</text>
+    <text class="h" x="410" y="34" fill="#96302e">microG（兼容层）</text>
+    <text class="h" x="642" y="27" fill="#93432a">虚拟容器</text>
+    <text class="hs" x="642" y="45">出境易 / GBox / OurPlay 等</text>
+
+    <!-- 行 1：组件来源 -->
+    <text class="label" x="14" y="92.5">组件来源</text>
+    <text class="cell" x="146" y="83">Google 官方签名的原生 APK / APKM</text>
+    <text class="cell" x="146" y="101">逐个校验 SHA-256 与签名</text>
+    <text class="cell" x="410" y="83">第三方开源重写实现，</text>
+    <text class="cell" x="410" y="101">需签名伪装</text>
+    <text class="cell" x="642" y="83">容器内自带一套 GMS，</text>
+    <text class="cell" x="642" y="101">仅对容器内应用生效</text>
+
+    <!-- 行 2：Play 商店 -->
+    <text class="label" x="14" y="152.5">Play 商店</text>
+    <text class="cell" x="146" y="143">官方 Play 商店，</text>
+    <text class="cell" x="146" y="161">可加载首页并真实下载</text>
+    <text class="cell" x="410" y="143">通常需搭配</text>
+    <text class="cell" x="410" y="161">第三方商店客户端</text>
+    <text class="cell" x="642" y="143">容器内自带商店，</text>
+    <text class="cell" x="642" y="161">容器外不可用</text>
+
+    <!-- 行 3：账号与推送 -->
+    <text class="label" x="14" y="212.5">账号与推送</text>
+    <text class="cell" x="146" y="212.5">原生 Google 账号体系与 FCM</text>
+    <text class="cell" x="410" y="203">重实现的账号与推送通道，</text>
+    <text class="cell" x="410" y="221">部分功能受限</text>
+    <text class="cell" x="642" y="203">账号与推送依赖容器后台存活，</text>
+    <text class="cell" x="642" y="221">被杀后收不到</text>
+
+    <!-- 行 4：系统入口 -->
+    <text class="label" x="14" y="272.5">系统入口</text>
+    <text class="cell" x="146" y="263">系统设置出现 Google 入口，</text>
+    <text class="cell" x="146" y="281">与 HMS Core 并列</text>
+    <text class="cell" x="410" y="263">无系统级 Google 入口，</text>
+    <text class="cell" x="410" y="281">账号服务在应用内管理</text>
+    <text class="cell" x="642" y="263">无系统入口，入口为</text>
+    <text class="cell" x="642" y="281">容器应用本身</text>
+
+    <!-- 行 5：应用兼容 -->
+    <text class="label" x="14" y="332.5">应用兼容</text>
+    <text class="cell" x="146" y="323">应用直接调用官方组件，</text>
+    <text class="cell" x="146" y="341">无需克隆或改造</text>
+    <text class="cell" x="410" y="323">需签名伪装，部分应用</text>
+    <text class="cell" x="410" y="341">可能识别异常或拒绝</text>
+    <text class="cell" x="642" y="323">只为容器内应用提供兼容，</text>
+    <text class="cell" x="642" y="341">系统应用无法调用</text>
+
+    <!-- 行 6：组件更新 -->
+    <text class="label" x="14" y="392.5">组件更新</text>
+    <text class="cell" x="146" y="383">Play 商店与 Play 服务</text>
+    <text class="cell" x="146" y="401">可随官方渠道更新</text>
+    <text class="cell" x="410" y="383">由项目方发布更新包，</text>
+    <text class="cell" x="410" y="401">需手动下载替换</text>
+    <text class="cell" x="642" y="383">GMS 随容器版本更新，</text>
+    <text class="cell" x="642" y="401">无法单独升级</text>
+
+    <!-- 行 7：系统改动 -->
+    <text class="label" x="14" y="452.5">系统改动</text>
+    <text class="cell" x="146" y="443">仅通过 ADB 安装应用，</text>
+    <text class="cell" x="146" y="461">不 Root、不解锁、不刷机</text>
+    <text class="cell" x="410" y="443">部分机型需要刷机或</text>
+    <text class="cell" x="410" y="461">签名伪装补丁</text>
+    <text class="cell" x="642" y="443">不刷机，但需给容器</text>
+    <text class="cell" x="642" y="461">常驻后台与自启权限</text>
+
+    <!-- 行 8：组件关系 -->
+    <text class="label" x="14" y="512.5">组件关系</text>
+    <text class="cell" x="146" y="503">与 microG 组件位互斥（签名不同），</text>
+    <text class="cell" x="146" y="521">部署前需先卸载</text>
+    <text class="cell" x="410" y="512.5">与本项目不可同时安装</text>
+    <text class="cell" x="642" y="503">与系统组件并存，</text>
+    <text class="cell" x="642" y="521">应用需在容器内运行</text>
+  </g>
+  <rect x="0.5" y="0.5" width="879" height="537" rx="10" fill="none" stroke="#d9e0e7" stroke-width="1"/>
+</svg>

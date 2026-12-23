@@ -2,6 +2,12 @@
 
 面向华为 HarmonyOS 4.x 的非官方原生 GMS 部署辅助工具，提供中文本地控制台、命令行和 Agent Skill。不 Root、不解锁 Bootloader、不刷写系统分区。
 
+### 方案对比
+
+![方案对比：原生 GMS 方案、microG 兼容层与虚拟容器（出境易 / GBox / OurPlay 等）](docs/comparison.svg)
+
+本项目采用**原生 Google 组件**路线，不使用 microG 等兼容层，也不依赖出境易、GBox 等虚拟容器；部署流程为非官方人工引导，并与第三方“谷歌服务助手”资源区分说明。
+
 <a id="human-guide"></a>
 
 ## 所需工具
